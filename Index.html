@@ -1,0 +1,642 @@
+<!DOCTYPE html><html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>KELI</title><style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    font-family:Arial, sans-serif;
+
+    background:linear-gradient(
+        135deg,
+        #ffe600,
+        #20c957,
+        #087cff
+    );
+
+    position:relative;
+}
+
+/* =========================
+   FOND KELI
+========================= */
+
+.background{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    z-index:1;
+}
+
+.word{
+    position:absolute;
+
+    font-size:45px;
+    font-weight:900;
+
+    color:rgba(255,255,255,0.18);
+
+    white-space:nowrap;
+    letter-spacing:8px;
+
+    animation:move 12s linear infinite;
+}
+
+.word:nth-child(1){
+    top:5%;
+    left:-20%;
+}
+
+.word:nth-child(2){
+    top:20%;
+    left:20%;
+    animation-duration:15s;
+}
+
+.word:nth-child(3){
+    top:35%;
+    left:-30%;
+    animation-duration:11s;
+}
+
+.word:nth-child(4){
+    top:50%;
+    left:10%;
+    animation-duration:17s;
+}
+
+.word:nth-child(5){
+    top:65%;
+    left:-20%;
+    animation-duration:13s;
+}
+
+.word:nth-child(6){
+    top:80%;
+    left:15%;
+    animation-duration:16s;
+}
+
+@keyframes move{
+
+    0%{
+        transform:translateX(-20%);
+    }
+
+    50%{
+        transform:translateX(40%);
+    }
+
+    100%{
+        transform:translateX(-20%);
+    }
+
+}
+
+
+/* =========================
+   CONTENU
+========================= */
+
+.container{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:90%;
+    max-width:380px;
+
+    text-align:center;
+
+    z-index:10;
+
+}
+
+
+/* =========================
+   BOUTON COMMENCER
+========================= */
+
+.start-button{
+
+    border:none;
+
+    padding:17px 55px;
+
+    border-radius:50px;
+
+    background:white;
+
+    color:#087cff;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.25);
+
+    transition:.3s;
+
+}
+
+
+.start-button:hover{
+
+    transform:scale(1.05);
+
+}
+
+
+.start-button:active{
+
+    transform:scale(.95);
+
+}
+
+
+/* =========================
+   FORMULAIRE
+========================= */
+
+.login{
+
+    display:none;
+
+    background:rgba(255,255,255,.95);
+
+    padding:30px 25px;
+
+    border-radius:25px;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.3);
+
+    animation:appear .5s ease;
+
+}
+
+
+@keyframes appear{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+.login h2{
+
+    color:#087cff;
+
+    margin-bottom:25px;
+
+    font-size:28px;
+
+}
+
+
+.input-group{
+
+    text-align:left;
+
+    margin-bottom:20px;
+
+}
+
+
+.input-group label{
+
+    display:block;
+
+    color:#333;
+
+    font-weight:bold;
+
+    margin-bottom:8px;
+
+}
+
+
+.input-group input{
+
+    width:100%;
+
+    padding:15px;
+
+    border:2px solid #ddd;
+
+    border-radius:12px;
+
+    outline:none;
+
+    font-size:16px;
+
+}
+
+
+.input-group input:focus{
+
+    border-color:#087cff;
+
+}
+
+
+/* Bouton connexion */
+
+.login-button{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:linear-gradient(
+        90deg,
+        #20c957,
+        #087cff
+    );
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+
+/* =========================
+   CANVAS FEUX D'ARTIFICE
+========================= */
+
+canvas{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    z-index:5;
+
+    pointer-events:none;
+
+}
+
+</style></head><body><!-- =========================
+     KELI EN ARRIÈRE-PLAN
+========================= --><div class="background"><div class="word">
+    KELI • KELI • KELI
+</div>
+
+<div class="word">
+    KELI • KELI • KELI
+</div>
+
+<div class="word">
+    KELI • KELI • KELI
+</div>
+
+<div class="word">
+    KELI • KELI • KELI
+</div>
+
+<div class="word">
+    KELI • KELI • KELI
+</div>
+
+<div class="word">
+    KELI • KELI • KELI
+</div>
+
+</div><!-- =========================
+     FEUX D'ARTIFICE
+========================= --><canvas id="fireworks"></canvas>
+
+<!-- =========================
+     CONTENU
+========================= --><div class="container"><!-- PREMIER ÉCRAN -->
+
+<div id="welcome">
+
+    <button
+        class="start-button"
+        onclick="startKeli()">
+
+        Commencer ❤️
+
+    </button>
+
+</div>
+
+
+<!-- FORMULAIRE -->
+
+<div
+    id="login"
+    class="login">
+
+    <h2>
+        Bienvenue sur KELI 💕
+    </h2>
+
+
+    <div class="input-group">
+
+        <label>
+            E-mail
+        </label>
+
+        <input
+            type="email"
+            placeholder="Entrez votre e-mail">
+
+    </div>
+
+
+    <div class="input-group">
+
+        <label>
+            Mot de passe
+        </label>
+
+        <input
+            type="password"
+            placeholder="Entrez votre mot de passe">
+
+    </div>
+
+
+    <button
+        class="login-button">
+
+        Se connecter
+
+    </button>
+
+</div>
+
+</div><script>
+
+/* =========================
+   BOUTON COMMENCER
+========================= */
+
+function startKeli(){
+
+    document.getElementById("welcome").style.display="none";
+
+    document.getElementById("login").style.display="block";
+
+}
+
+
+/* =========================
+   FEUX D'ARTIFICE
+========================= */
+
+const canvas =
+document.getElementById("fireworks");
+
+const ctx =
+canvas.getContext("2d");
+
+let width;
+let height;
+
+function resize(){
+
+    width =
+    canvas.width =
+    window.innerWidth;
+
+    height =
+    canvas.height =
+    window.innerHeight;
+
+}
+
+resize();
+
+window.addEventListener(
+    "resize",
+    resize
+);
+
+
+let particles=[];
+
+
+const colors=[
+
+    "#ffffff",
+    "#ffff00",
+    "#00ff66",
+    "#00ccff",
+    "#ff4f81",
+    "#ff8c00"
+
+];
+
+
+function createFirework(x,y){
+
+    const color =
+        colors[
+            Math.floor(
+                Math.random()*colors.length
+            )
+        ];
+
+
+    const number=45;
+
+
+    for(
+        let i=0;
+        i<number;
+        i++
+    ){
+
+        const angle =
+            (Math.PI*2/number)*i;
+
+
+        const speed =
+            Math.random()*4+2;
+
+
+        particles.push({
+
+            x:x,
+            y:y,
+
+            vx:
+                Math.cos(angle)*speed,
+
+            vy:
+                Math.sin(angle)*speed,
+
+            life:1,
+
+            color:color,
+
+            size:
+                Math.random()*3+1
+
+        });
+
+    }
+
+}
+
+
+function animate(){
+
+    ctx.clearRect(
+        0,
+        0,
+        width,
+        height
+    );
+
+
+    for(
+        let i=particles.length-1;
+        i>=0;
+        i--
+    ){
+
+        const p=particles[i];
+
+
+        p.x+=p.vx;
+
+        p.y+=p.vy;
+
+        p.vy+=0.025;
+
+        p.life-=0.012;
+
+
+        ctx.globalAlpha=p.life;
+
+        ctx.fillStyle=p.color;
+
+
+        ctx.beginPath();
+
+        ctx.arc(
+            p.x,
+            p.y,
+            p.size,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fill();
+
+
+        if(p.life<=0){
+
+            particles.splice(i,1);
+
+        }
+
+    }
+
+
+    ctx.globalAlpha=1;
+
+    requestAnimationFrame(
+        animate
+    );
+
+}
+
+
+animate();
+
+
+/* =========================
+   4 COINS DE L'ÉCRAN
+========================= */
+
+function fireworksCorners(){
+
+    createFirework(
+        70,
+        80
+    );
+
+
+    createFirework(
+        width-70,
+        80
+    );
+
+
+    createFirework(
+        70,
+        height-80
+    );
+
+
+    createFirework(
+        width-70,
+        height-80
+    );
+
+}
+
+
+setTimeout(
+    fireworksCorners,
+    500
+);
+
+
+setInterval(
+    fireworksCorners,
+    3000
+);
+
+</script></body>
+</html>
